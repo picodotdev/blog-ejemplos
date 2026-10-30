@@ -1,0 +1,52 @@
+openapi: 3.0.2
+info:
+  title: API Pastries
+  version: 0.0.1
+  description: Contrato mínimo de la API de pasteles; Microcks lo usa para generar el mock.
+paths:
+  /pastries/{name}:
+    parameters:
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+        examples:
+          Millefeuille:
+            value: Millefeuille
+    get:
+      operationId: getPastryByName
+      x-microcks-operation:
+        dispatcher: URI_PARTS
+        dispatcherRules: name
+      responses:
+        '200':
+          description: Pastel encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pastry'
+              examples:
+                Millefeuille:
+                  value:
+                    name: Millefeuille
+                    description: Delicate pastry with layers of puff pastry and cream
+                    size: L
+                    price: 4.40
+                    status: available
+components:
+  schemas:
+    Pastry:
+      type: object
+      required: [name, price]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        size:
+          type: string
+        price:
+          type: number
+        status:
+          type: string
